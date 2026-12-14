@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowRight, Flame, Plus, Minus, ShoppingBag, X, Check, Instagram } from "lucide-react";
 export const Route = createFileRoute("/")({ component: Home });
-const logo="/20261209_120923.jpg";
+const logo="https://raw.githubusercontent.com/Linhares-Digital/forno-de-lenha/main/20261209_120923.jpg";
 const menu=[
 {id:1,n:"Margherita Suprema",d:"Molho artesanal, mozzarella fresca, tomate e manjericão.",p:42,img:"photo-1579751626657-72bc17010498",tag:"A clássica"},
 {id:2,n:"Pepperoni Insano",d:"Pepperoni levemente picante, mozzarella e molho da casa.",p:49,img:"photo-1628840042765-356cda07504e",tag:"Mais pedida"},
