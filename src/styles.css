@@ -304,3 +304,52 @@ footer{background:#050505!important;color:#fff;border-top:1px solid #ff171744}
 @media(prefers-reduced-motion:reduce){
   .pizza-orbit-card{animation:none!important;transition:transform .15s ease,filter .15s ease!important}
 }
+
+
+/* MOVIMENTO CONTÍNUO E SELEÇÃO POR HOVER/TOQUE — correção final */
+.pizza-stage{isolation:isolate;touch-action:pan-y;overflow:visible}
+.pizza-orbit-card{
+  animation:pizzaFloat 3.2s ease-in-out infinite!important;
+  transition:transform .55s cubic-bezier(.2,.85,.2,1),filter .45s,translate .45s!important;
+  pointer-events:auto;
+  -webkit-tap-highlight-color:transparent;
+}
+.pizza-orbit-card:nth-of-type(2){animation-delay:-1.05s!important}
+.pizza-orbit-card:nth-of-type(3){animation-delay:-2.1s!important}
+@keyframes pizzaFloat{
+  0%,100%{translate:0 0}
+  50%{translate:0 -18px}
+}
+.pizza-orbit-card.flavor-left{
+  transform:translate(-125%,-45%) rotateY(24deg) rotateZ(-13deg) scale(.76) translateZ(-85px)!important;
+  z-index:2!important;
+}
+.pizza-orbit-card.flavor-right{
+  transform:translate(25%,-44%) rotateY(-24deg) rotateZ(13deg) scale(.76) translateZ(-85px)!important;
+  z-index:2!important;
+}
+.pizza-orbit-card.active{
+  transform:translate(-50%,-50%) rotateY(0) rotateZ(-4deg) scale(1.22) translateZ(145px)!important;
+  z-index:20!important;
+  filter:drop-shadow(0 38px 28px #000c)!important;
+}
+.pizza-orbit-card.active img{
+  transform:rotate(4deg) scale(1.025)!important;
+  box-shadow:0 0 0 5px #ff1717,0 0 0 10px #ffffff35,0 35px 75px #000!important;
+}
+.pizza-orbit-card.active .pizza-orbit-label{
+  opacity:1!important;
+  transform:translateX(-50%) translateY(8px) translateZ(45px)!important;
+}
+@media(max-width:700px){
+  .pizza-stage{min-height:350px}
+  .pizza-orbit-card.flavor-left{
+    transform:translate(-120%,-42%) rotateY(20deg) rotateZ(-12deg) scale(.72) translateZ(-55px)!important;
+  }
+  .pizza-orbit-card.flavor-right{
+    transform:translate(20%,-42%) rotateY(-20deg) rotateZ(12deg) scale(.72) translateZ(-55px)!important;
+  }
+  .pizza-orbit-card.active{
+    transform:translate(-50%,-50%) rotateZ(-4deg) scale(1.13) translateZ(90px)!important;
+  }
+}
