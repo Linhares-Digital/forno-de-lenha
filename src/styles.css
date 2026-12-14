@@ -496,3 +496,66 @@ footer{background:#050505!important;color:#fff;border-top:1px solid #ff171744}
     animation:none!important;translate:none!important
   }
 }
+
+/* EXPERIÊNCIA VIVA NO SITE INTEIRO — sem alterar o banner principal */
+.section.menu{padding-top:28px!important}
+.menu-pizza-target{display:none!important}
+.nav nav a{position:relative;transition:color .25s,transform .25s}
+.nav nav a:hover{transform:translateY(-3px)}
+.nav nav a::after{
+ content:"";position:absolute;left:0;right:100%;bottom:-7px;height:2px;
+ background:#ff1717;transition:right .25s
+}
+.nav nav a:hover::after{right:0}
+.ticker{background-image:linear-gradient(90deg,#ff171700,#ffffff16,#ff171700);background-size:220% 100%;animation:tickerGlow 8s linear infinite}
+.pizza-card,.combo,.combo-feature,.story-img,.story-copy{
+ will-change:transform;
+}
+.story-copy{animation:storyLift 7s ease-in-out infinite}
+.story-img:nth-child(1){animation:photoFloat 8s ease-in-out infinite}
+.story-img:nth-child(3){animation:photoFloat 8s ease-in-out -4s infinite}
+.combo-feature{animation:featureFloat 7s ease-in-out infinite}
+.combo:nth-child(2){animation:comboFloat 6s ease-in-out infinite}
+.combo:nth-child(3){animation:comboFloat 6s ease-in-out -3s infinite}
+.pizza-card:nth-child(3n + 1){animation:cardFloat 6.2s ease-in-out infinite}
+.pizza-card:nth-child(3n + 2){animation:cardFloat 6.2s ease-in-out -2s infinite}
+.pizza-card:nth-child(3n){animation:cardFloat 6.2s ease-in-out -4s infinite}
+.story-img,.combo,.combo-feature,.pizza-card{transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s,border-color .45s}
+.story-img:hover,.combo:hover,.combo-feature:hover,.pizza-card:hover{
+ transform:translateY(-12px) scale(1.025);
+ box-shadow:0 25px 55px #ff171733,0 0 0 1px #ff171766;
+}
+.story-img img,.combo-feature>img{transition:transform 1s cubic-bezier(.2,.8,.2,1),filter .6s}
+.story-img:hover img,.combo-feature:hover>img{transform:scale(1.09) rotate(1deg);filter:saturate(1.18)}
+.food img{transition:transform .8s cubic-bezier(.2,.8,.2,1),filter .5s}
+.pizza-card:hover .food img{transform:scale(1.13) rotate(-2deg);filter:saturate(1.2)}
+.cta{position:relative;isolation:isolate;overflow:hidden}
+.cta::before,.cta::after{
+ content:"✳";position:absolute;z-index:-1;color:#ff1717;
+ font-size:clamp(80px,13vw,180px);opacity:.12;pointer-events:none;
+ animation:ctaOrbit 18s linear infinite;
+}
+.cta::before{left:7%;top:10%}
+.cta::after{right:8%;bottom:0;animation-direction:reverse}
+.cta>div{display:inline-block;animation:ctaSpark 3s ease-in-out infinite}
+.footer-grid>div{transition:transform .35s}
+.footer-grid>div:hover{transform:translateY(-6px)}
+.btn:hover,.cartbtn:hover,.float-cart:hover{transform:translateY(-4px) scale(1.035)}
+.addline:hover{letter-spacing:1.5px}
+.food button:hover{transform:rotate(90deg) scale(1.15);box-shadow:0 0 22px #ff171799}
+@keyframes tickerGlow{0%{background-position:0 0}100%{background-position:220% 0}}
+@keyframes storyLift{0%,100%{translate:0 0}50%{translate:0 -8px}}
+@keyframes photoFloat{0%,100%{translate:0 0}50%{translate:0 -7px}}
+@keyframes featureFloat{0%,100%{translate:0 0}50%{translate:0 -8px}}
+@keyframes comboFloat{0%,100%{translate:0 0}50%{translate:0 -9px}}
+@keyframes ctaOrbit{to{transform:rotate(360deg)}}
+@keyframes ctaSpark{0%,100%{transform:rotate(0) scale(1)}50%{transform:rotate(35deg) scale(1.18)}}
+@media(max-width:700px){
+ .section.menu{padding-top:24px!important}
+ .pizza-card:nth-child(n),.combo:nth-child(n),.story-img:nth-child(n),.story-copy,.combo-feature{animation-duration:8s}
+ .cta::before{left:-6%;top:8%}
+ .cta::after{right:-7%;bottom:0}
+}
+@media(prefers-reduced-motion:reduce){
+ .ticker,.story-copy,.story-img,.combo,.combo-feature,.pizza-card,.cta::before,.cta::after,.cta>div{animation:none!important}
+}
