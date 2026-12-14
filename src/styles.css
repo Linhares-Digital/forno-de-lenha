@@ -353,3 +353,67 @@ footer{background:#050505!important;color:#fff;border-top:1px solid #ff171744}
     transform:translate(-50%,-50%) rotateZ(-4deg) scale(1.13) translateZ(90px)!important;
   }
 }
+
+
+/* ACABAMENTO PREMIUM — aro circular das pizzas do hero */
+.pizza-orbit-card{
+  border-radius:50%!important;
+  isolation:isolate;
+}
+.pizza-orbit-card::before{
+  content:"";
+  position:absolute;
+  inset:-11px;
+  border-radius:50%;
+  border:2px solid #ff2525;
+  background:linear-gradient(145deg,#ffffff28,transparent 38%,#ff171722 75%);
+  box-shadow:
+    0 0 0 3px #080808,
+    0 0 0 5px #ff171766,
+    0 12px 28px #000b,
+    inset 0 0 12px #ffffff18;
+  pointer-events:none;
+  z-index:-1;
+  transition:inset .45s ease,border-color .45s ease,box-shadow .45s ease;
+}
+.pizza-orbit-card::after{
+  content:"";
+  position:absolute;
+  inset:-5px;
+  border-radius:50%;
+  border:1px solid #ffffff9c;
+  opacity:.62;
+  pointer-events:none;
+  z-index:2;
+  transition:inset .45s ease,opacity .45s ease;
+}
+.pizza-orbit-card img{
+  border-radius:50%!important;
+  outline:1px solid #ffffff55;
+  outline-offset:-7px;
+  background:#160b0b;
+}
+.pizza-orbit-card.active::before{
+  inset:-15px;
+  border-color:#fff;
+  box-shadow:
+    0 0 0 3px #080808,
+    0 0 0 6px #ff1717,
+    0 0 24px 8px #ff171788,
+    0 18px 38px #000d,
+    inset 0 0 18px #ffffff30;
+}
+.pizza-orbit-card.active::after{
+  inset:-8px;
+  opacity:1;
+  border-color:#ffbaba;
+}
+.pizza-orbit-card .pizza-orbit-label{
+  border:1px solid #ff4545!important;
+  box-shadow:0 8px 24px #000b,0 0 18px #ff171733!important;
+}
+@media(max-width:700px){
+  .pizza-orbit-card::before{inset:-8px}
+  .pizza-orbit-card.active::before{inset:-11px}
+  .pizza-orbit-card::after{inset:-4px}
+}
