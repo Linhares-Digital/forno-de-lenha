@@ -19,7 +19,7 @@ const menu=[
 ];
 const img=(id:string)=>"https://images.unsplash.com/"+id+"?auto=format&fit=crop&w=900&q=85";
 const br=(v:number)=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
-const formatPhone=(v:string)=>v.replace(/\\D/g,"").slice(0,11);
+const formatPhone=(v:string)=>v.replace(/\D/g,"").slice(0,11);
 type Item={id:number,n:string,p:number,q:number};
 function Home(){
 const [cart,setCart]=useState<Item[]>([]),[open,setOpen]=useState(false),[note,setNote]=useState(""),[filter,setFilter]=useState("Todas"),[toast,setToast]=useState("");
