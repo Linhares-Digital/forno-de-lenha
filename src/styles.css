@@ -417,3 +417,82 @@ footer{background:#050505!important;color:#fff;border-top:1px solid #ff171744}
   .pizza-orbit-card.active::before{inset:-11px}
   .pizza-orbit-card::after{inset:-4px}
 }
+
+
+/* MAIS VIDA + CARDÁPIO MAIS PRÓXIMO DO TOPO */
+.hero{
+  min-height:570px!important;
+  padding-top:38px!important;
+  padding-bottom:58px!important;
+}
+.hero-art{min-height:420px!important}
+.pizza-stage{min-height:390px}
+.section.menu{padding-top:58px!important}
+.menu-pizza-target{height:150px!important;margin-bottom:8px!important}
+.ticker{position:relative;overflow:hidden}
+.ticker::after{
+  content:"✳";
+  position:absolute;right:5%;top:50%;
+  color:#fff;font-size:22px;opacity:.45;
+  transform:translateY(-50%);
+  animation:tickerSpark 2.8s ease-in-out infinite;
+}
+.menu,.story,.combos{position:relative;isolation:isolate}
+.menu::before,.story::before,.combos::before{
+  content:"";
+  position:absolute;z-index:-1;pointer-events:none;
+  width:360px;height:360px;border-radius:50%;
+  background:radial-gradient(circle,#ff17171c,transparent 68%);
+  filter:blur(8px);
+  animation:ambientDrift 11s ease-in-out infinite alternate;
+}
+.menu::before{top:10%;right:-150px}
+.story::before{top:28%;left:-170px;animation-delay:-4s}
+.combos::before{bottom:0;right:-130px;animation-delay:-7s}
+.pizza-card,.combo,.story-img,.builder-box{
+  translate:0 0;
+  animation:cardFloat 6.5s ease-in-out infinite;
+}
+.pizza-card:nth-child(2),.combo:nth-child(2){animation-delay:-2.1s}
+.pizza-card:nth-child(3),.combo:nth-child(3){animation-delay:-4.2s}
+.pizza-card:hover,.combo:hover,.story-img:hover{
+  animation-play-state:paused;
+}
+.custom-pizza{animation:customPizzaTurn 42s linear infinite!important}
+.hero-ingredients i{animation-duration:4.4s!important}
+.ingredient.one{animation-duration:4.8s}
+.ingredient.two{animation-duration:5.7s}
+.ingredient.three{animation-duration:4.3s}
+.sticker{animation:stickerBob 5s ease-in-out infinite}
+.sticker.bottom{animation-delay:-2.5s}
+.btn,.cartbtn,.food button,.addline{will-change:transform}
+@keyframes cardFloat{
+  0%,100%{translate:0 0}
+  50%{translate:0 -7px}
+}
+@keyframes ambientDrift{
+  0%{transform:translate3d(0,0,0) scale(.88);opacity:.55}
+  100%{transform:translate3d(-45px,35px,0) scale(1.15);opacity:1}
+}
+@keyframes tickerSpark{
+  0%,100%{transform:translateY(-50%) rotate(0) scale(.85);opacity:.35}
+  50%{transform:translateY(-65%) rotate(90deg) scale(1.2);opacity:.9}
+}
+@keyframes stickerBob{
+  0%,100%{translate:0 0}
+  50%{translate:0 -9px}
+}
+@keyframes customPizzaTurn{to{transform:rotate(360deg)}}
+@media(max-width:700px){
+  .hero{min-height:690px!important;padding:38px 20px 48px!important}
+  .hero-art{min-height:315px!important;margin-top:8px!important}
+  .pizza-stage{height:315px!important;min-height:315px!important}
+  .section.menu{padding-top:48px!important}
+  .menu-pizza-target{height:115px!important}
+  .pizza-card,.combo,.story-img,.builder-box{animation-duration:7.5s}
+}
+@media(prefers-reduced-motion:reduce){
+  .pizza-card,.combo,.story-img,.builder-box,.sticker,.menu::before,.story::before,.combos::before,.ticker::after{
+    animation:none!important;translate:none!important
+  }
+}
