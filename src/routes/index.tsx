@@ -47,7 +47,7 @@ setCheckoutError("");
 const orderCode="FL"+Date.now().toString().slice(-7);
 const lines=cart.map(x=>x.q+"x "+x.n+" — "+br(x.p*x.q)).join("\\n");
 const msg="🍕 *NOVO PEDIDO — FORNO DE LENHA*\\nPedido: "+orderCode+"\\n\\n*CLIENTE*\\nNome: "+customer.trim()+"\\nTelefone: "+formatPhone(phone)+"\\nTipo: "+(orderType==="delivery"?"Entrega":"Retirada no local")+"\\n"+(orderType==="delivery"?"Endereço: "+address.trim()+"\\n":"")+"\\n*ITENS*\\n"+lines+"\\n\\nSubtotal dos produtos: "+br(total)+"\\nEntrega: "+(orderType==="delivery"?"A combinar com a pizzaria":"Retirada grátis")+"\\n*Total parcial: "+br(total)+"*\\nPagamento: "+payment+(payment==="Dinheiro"?"\\nTroco para: "+(changeFor.trim()?br(Number(changeFor.replace(",","."))):"Não precisa"):"")+"\\nObservações: "+(note.trim()||"Nenhuma")+"\\n\\nConfirme disponibilidade, taxa de entrega e total final, por favor.";
-const whatsappNumber=(import.meta.env.VITE_WHATSAPP_NUMBER??"").replace(/\\D/g,"");
+const whatsappNumber=(import.meta.env.VITE_WHATSAPP_NUMBER??"62994897943").replace(/\\D/g,"");
 if(!whatsappNumber){setCheckoutError("O WhatsApp oficial da pizzaria ainda não foi configurado. Seu pedido não foi enviado; entre em contato com a equipe para finalizar.");return;}
 window.open("https://wa.me/"+whatsappNumber+"?text="+encodeURIComponent(msg),"_blank","noopener,noreferrer");
 };
